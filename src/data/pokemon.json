@@ -1,0 +1,35 @@
+[
+	{
+		"id": "roco",
+		"name": "Roco",
+		"nameCn": "洛克",
+		"element": "Light",
+		"role": "Starter",
+		"rarity": "Common",
+		"location": "Starter quest",
+		"description": "A balanced starter creature suited for learning basic combat flow.",
+		"skills": ["Spark Shot", "Guard Up", "Quick Hit"]
+	},
+	{
+		"id": "aqua-bunny",
+		"name": "Aqua Bunny",
+		"nameCn": "水蓝蓝",
+		"element": "Water",
+		"role": "Support",
+		"rarity": "Rare",
+		"location": "Lakeside area",
+		"description": "A water-type support pick that helps beginners cover fire enemies.",
+		"skills": ["Bubble", "Healing Drop", "Water Shield"]
+	},
+	{
+		"id": "flame-fox",
+		"name": "Flame Fox",
+		"nameCn": "火花狐",
+		"element": "Fire",
+		"role": "Damage",
+		"rarity": "Rare",
+		"location": "Volcanic path",
+		"description": "A fast attacker with simple damage tools for early exploration.",
+		"skills": ["Flame Bite", "Heat Wave", "Agility"]
+	}
+]

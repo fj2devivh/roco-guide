@@ -1,0 +1,20 @@
+[
+	{
+		"id": "spark-shot",
+		"name": "Spark Shot",
+		"element": "Light",
+		"type": "Damage"
+	},
+	{
+		"id": "bubble",
+		"name": "Bubble",
+		"element": "Water",
+		"type": "Damage"
+	},
+	{
+		"id": "flame-bite",
+		"name": "Flame Bite",
+		"element": "Fire",
+		"type": "Damage"
+	}
+]

@@ -1,0 +1,39 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface Props {
+	frontmatter: {
+		title: string;
+		date?: string;
+		description?: string;
+	};
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+	<article class="magic-container glass-card px-6 py-8 md:px-10">
+		<a href="/" class="text-sm text-magic-blue no-underline hover:text-white">← 返回首页</a>
+		<header class="mt-5 border-b border-white/10 pb-6">
+			<h1 class="m-0 text-4xl font-black tracking-tight md:text-5xl">
+				{frontmatter.title}
+			</h1>
+			{
+				frontmatter.description && (
+					<p class="muted-text mt-4 max-w-3xl text-lg">{frontmatter.description}</p>
+				)
+			}
+			{
+				frontmatter.date && (
+					<p class="mt-4 text-sm text-white/45">
+						Updated {new Date(frontmatter.date).toLocaleDateString('en-US')}
+					</p>
+				)
+			}
+		</header>
+		<div class="prose prose-invert mt-8 max-w-none prose-a:text-magic-blue">
+			<slot />
+		</div>
+	</article>
+</BaseLayout>

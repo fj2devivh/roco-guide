@@ -1,0 +1,37 @@
+---
+export interface Props {
+	pokemon: {
+		id: string;
+		name: string;
+		nameCn: string;
+		element: string;
+		role: string;
+		rarity: string;
+		description: string;
+	};
+}
+
+const { pokemon } = Astro.props;
+---
+
+<a href={`/pokemon/${pokemon.id}`} class="glass-card block p-5 no-underline">
+	<div class="flex items-start justify-between gap-4">
+		<div>
+			<p class="m-0 text-sm font-bold text-magic-blue">{pokemon.element}</p>
+			<h2 class="mt-2 text-2xl font-black">{pokemon.nameCn}</h2>
+			<p class="mt-1 text-sm text-white/55">{pokemon.name}</p>
+		</div>
+		<span class="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white/70">
+			{pokemon.rarity}
+		</span>
+	</div>
+	<p class="muted-text mt-4">{pokemon.description}</p>
+	<div class="mt-5 flex flex-wrap gap-2">
+		<span class="rounded-full bg-magic-pink/20 px-3 py-1 text-xs font-bold text-magic-pink">
+			{pokemon.role}
+		</span>
+		<span class="rounded-full bg-magic-blue/15 px-3 py-1 text-xs font-bold text-magic-blue">
+			View details
+		</span>
+	</div>
+</a>

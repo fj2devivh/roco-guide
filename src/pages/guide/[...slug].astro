@@ -1,0 +1,22 @@
+---
+export async function getStaticPaths() {
+	const guidePages = import.meta.glob('../../content/guide/**/*.md');
+
+	return Promise.all(
+		Object.entries(guidePages).map(async ([path, loadPage]) => {
+			const page = await loadPage();
+			const slug = path.replace('../../content/guide/', '').replace(/\.md$/, '');
+
+			return {
+				params: { slug },
+				props: { page },
+			};
+		}),
+	);
+}
+
+const { page } = Astro.props;
+const Content = page.default;
+---
+
+<Content />

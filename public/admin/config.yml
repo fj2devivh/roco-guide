@@ -1,0 +1,36 @@
+backend:
+  name: github
+  repo: fj2devivh/roco-guide
+  branch: main
+
+local_backend: true
+
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: guide
+    label: 攻略文章
+    folder: src/content/guide
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: 标题, widget: string }
+      - { name: date, label: 日期, widget: datetime }
+      - { name: description, label: 简介, widget: text, required: false }
+      - { name: layout, label: 布局, widget: hidden, default: ../../layouts/MarkdownLayout.astro }
+      - { name: body, label: 正文, widget: markdown }
+
+  - name: pvp
+    label: PVP 攻略
+    folder: src/content/pvp
+    create: true
+    extension: md
+    format: frontmatter
+    fields:
+      - { name: title, label: 标题, widget: string }
+      - { name: date, label: 日期, widget: datetime }
+      - { name: description, label: 简介, widget: text, required: false }
+      - { name: layout, label: 布局, widget: hidden, default: ../../layouts/MarkdownLayout.astro }
+      - { name: body, label: 正文, widget: markdown }

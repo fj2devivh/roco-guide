@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import pokemon from '../../data/pokemon.json';
+
+export function getStaticPaths() {
+	return pokemon.map((item) => ({
+		params: { id: item.id },
+		props: { item },
+	}));
+}
+
+const { item } = Astro.props;
+---
+
+<BaseLayout title={`${item.nameCn} - 精灵图鉴`} description={item.description}>
+	<section class="magic-container">
+		<a href="/pokemon" class="text-sm text-magic-blue no-underline hover:text-white">
+			← 返回精灵图鉴
+		</a>
+
+		<div class="glass-card mt-5 grid gap-8 p-6 md:grid-cols-[280px_1fr] md:p-10">
+			<div
+				class="grid min-h-64 place-items-center rounded-3xl border border-white/10 bg-white/10 text-6xl font-black text-white/70"
+			>
+				{item.nameCn.slice(0, 1)}
+			</div>
+
+			<div>
+				<p class="text-sm font-black uppercase tracking-[0.2em] text-magic-pink">
+					{item.element} · {item.rarity}
+				</p>
+				<h1 class="mt-3 text-5xl font-black tracking-tight">{item.nameCn}</h1>
+				<p class="mt-2 text-white/55">{item.name}</p>
+				<p class="muted-text mt-5 max-w-3xl text-lg">{item.description}</p>
+
+				<dl class="mt-8 grid gap-4 sm:grid-cols-2">
+					<div class="rounded-2xl bg-white/10 p-4">
+						<dt class="text-sm text-white/45">定位</dt>
+						<dd class="mt-1 font-black">{item.role}</dd>
+					</div>
+					<div class="rounded-2xl bg-white/10 p-4">
+						<dt class="text-sm text-white/45">获取位置</dt>
+						<dd class="mt-1 font-black">{item.location}</dd>
+					</div>
+				</dl>
+
+				<section class="mt-8">
+					<h2 class="text-2xl font-black">技能</h2>
+					<div class="mt-4 flex flex-wrap gap-2">
+						{
+							item.skills.map((skill) => (
+								<span class="rounded-full bg-magic-blue/15 px-3 py-2 text-sm font-bold text-magic-blue">
+									{skill}
+								</span>
+							))
+						}
+					</div>
+				</section>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

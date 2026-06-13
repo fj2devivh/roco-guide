@@ -1,0 +1,37 @@
+---
+const navItems = [
+	{ href: '/', label: '首页' },
+	{ href: '/guide/how-to-play', label: '新手指南' },
+	{ href: '/pokemon', label: '精灵图鉴' },
+	{ href: '/about', label: '关于' },
+];
+---
+
+<header class="relative z-20 border-b border-white/10 bg-dark-bg/70 backdrop-blur-glass">
+	<nav class="magic-container flex flex-wrap items-center justify-between gap-4 py-4">
+		<a href="/" class="flex items-center gap-3 no-underline">
+			<span
+				class="grid h-11 w-11 place-items-center rounded-2xl border border-white/20 bg-white/10 text-sm font-black shadow-magic-pink"
+			>
+				RK
+			</span>
+			<span>
+				<strong class="block text-base leading-tight">Roco Kingdom World Guide</strong>
+				<small class="text-white/55">Overseas Player Wiki</small>
+			</span>
+		</a>
+
+		<div class="flex flex-wrap items-center gap-2 text-sm text-white/72">
+			{
+				navItems.map((item) => (
+					<a
+						href={item.href}
+						class="rounded-full border border-transparent px-3 py-2 no-underline transition hover:border-white/20 hover:bg-white/10 hover:text-white"
+					>
+						{item.label}
+					</a>
+				))
+			}
+		</div>
+	</nav>
+</header>
